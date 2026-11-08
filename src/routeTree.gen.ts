@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BandingkanRouteImport } from './routes/bandingkan'
 import { Route as CopilotRouteImport } from './routes/copilot'
+import { Route as PromoRouteImport } from './routes/promo'
 import { Route as ProdukIndexRouteImport } from './routes/produk.index'
 import { Route as ProdukProductIdRouteImport } from './routes/produk.$productId'
 
@@ -19,9 +21,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BandingkanRoute = BandingkanRouteImport.update({
+  id: '/bandingkan',
+  path: '/bandingkan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CopilotRoute = CopilotRouteImport.update({
   id: '/copilot',
   path: '/copilot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromoRoute = PromoRouteImport.update({
+  id: '/promo',
+  path: '/promo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdukIndexRoute = ProdukIndexRouteImport.update({
@@ -37,34 +49,61 @@ const ProdukProductIdRoute = ProdukProductIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bandingkan': typeof BandingkanRoute
   '/copilot': typeof CopilotRoute
+  '/promo': typeof PromoRoute
   '/produk/$productId': typeof ProdukProductIdRoute
   '/produk/': typeof ProdukIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bandingkan': typeof BandingkanRoute
   '/copilot': typeof CopilotRoute
+  '/promo': typeof PromoRoute
   '/produk/$productId': typeof ProdukProductIdRoute
   '/produk': typeof ProdukIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bandingkan': typeof BandingkanRoute
   '/copilot': typeof CopilotRoute
+  '/promo': typeof PromoRoute
   '/produk/$productId': typeof ProdukProductIdRoute
   '/produk/': typeof ProdukIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/copilot' | '/produk/$productId' | '/produk/'
+  fullPaths:
+    | '/'
+    | '/bandingkan'
+    | '/copilot'
+    | '/promo'
+    | '/produk/$productId'
+    | '/produk/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/copilot' | '/produk/$productId' | '/produk'
-  id: '__root__' | '/' | '/copilot' | '/produk/$productId' | '/produk/'
+  to:
+    | '/'
+    | '/bandingkan'
+    | '/copilot'
+    | '/promo'
+    | '/produk/$productId'
+    | '/produk'
+  id:
+    | '__root__'
+    | '/'
+    | '/bandingkan'
+    | '/copilot'
+    | '/promo'
+    | '/produk/$productId'
+    | '/produk/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BandingkanRoute: typeof BandingkanRoute
   CopilotRoute: typeof CopilotRoute
+  PromoRoute: typeof PromoRoute
   ProdukProductIdRoute: typeof ProdukProductIdRoute
   ProdukIndexRoute: typeof ProdukIndexRoute
 }
@@ -78,11 +117,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bandingkan': {
+      id: '/bandingkan'
+      path: '/bandingkan'
+      fullPath: '/bandingkan'
+      preLoaderRoute: typeof BandingkanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/copilot': {
       id: '/copilot'
       path: '/copilot'
       fullPath: '/copilot'
       preLoaderRoute: typeof CopilotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promo': {
+      id: '/promo'
+      path: '/promo'
+      fullPath: '/promo'
+      preLoaderRoute: typeof PromoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produk/': {
@@ -104,7 +157,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BandingkanRoute: BandingkanRoute,
   CopilotRoute: CopilotRoute,
+  PromoRoute: PromoRoute,
   ProdukProductIdRoute: ProdukProductIdRoute,
   ProdukIndexRoute: ProdukIndexRoute,
 }
