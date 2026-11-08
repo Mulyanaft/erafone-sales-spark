@@ -88,7 +88,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               <Logo />
             </SheetTitle>
           </SheetHeader>
-          <div className="px-3">
+          <div className="-mx-3 mt-4">
             <AdminNavList onNavigate={() => setOpen(false)} />
           </div>
         </SheetContent>
