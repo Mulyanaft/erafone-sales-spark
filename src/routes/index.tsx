@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Lightbulb, Send, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { SalesShell } from "@/components/layout/SalesShell";
@@ -61,7 +61,7 @@ function HomeContent() {
   const { data: promos } = useSuspenseQuery(promosQuery());
   const { data: knowledge } = useSuspenseQuery(knowledgeQuery());
   const { data: training } = useSuspenseQuery(trainingQuery());
-  const { data: progress } = useSuspenseQuery(trainingProgressQuery(user.id));
+  const { data: progress = [] } = useQuery(trainingProgressQuery(user.id));
 
   const activePromos = promos.filter((p) => p.status === "aktif");
   const featured = products.filter((p) => p.status === "aktif").slice(0, 4);
