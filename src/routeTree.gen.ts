@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BandingkanRouteImport } from './routes/bandingkan'
 import { Route as CopilotRouteImport } from './routes/copilot'
+import { Route as PelatihanRouteImport } from './routes/pelatihan'
+import { Route as PengetahuanRouteImport } from './routes/pengetahuan'
 import { Route as PromoRouteImport } from './routes/promo'
+import { Route as RekomendasiRouteImport } from './routes/rekomendasi'
 import { Route as ProdukIndexRouteImport } from './routes/produk.index'
 import { Route as ProdukProductIdRouteImport } from './routes/produk.$productId'
 
@@ -31,9 +34,24 @@ const CopilotRoute = CopilotRouteImport.update({
   path: '/copilot',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PelatihanRoute = PelatihanRouteImport.update({
+  id: '/pelatihan',
+  path: '/pelatihan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengetahuanRoute = PengetahuanRouteImport.update({
+  id: '/pengetahuan',
+  path: '/pengetahuan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PromoRoute = PromoRouteImport.update({
   id: '/promo',
   path: '/promo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RekomendasiRoute = RekomendasiRouteImport.update({
+  id: '/rekomendasi',
+  path: '/rekomendasi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdukIndexRoute = ProdukIndexRouteImport.update({
@@ -51,7 +69,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bandingkan': typeof BandingkanRoute
   '/copilot': typeof CopilotRoute
+  '/pelatihan': typeof PelatihanRoute
+  '/pengetahuan': typeof PengetahuanRoute
   '/promo': typeof PromoRoute
+  '/rekomendasi': typeof RekomendasiRoute
   '/produk/$productId': typeof ProdukProductIdRoute
   '/produk/': typeof ProdukIndexRoute
 }
@@ -59,7 +80,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bandingkan': typeof BandingkanRoute
   '/copilot': typeof CopilotRoute
+  '/pelatihan': typeof PelatihanRoute
+  '/pengetahuan': typeof PengetahuanRoute
   '/promo': typeof PromoRoute
+  '/rekomendasi': typeof RekomendasiRoute
   '/produk/$productId': typeof ProdukProductIdRoute
   '/produk': typeof ProdukIndexRoute
 }
@@ -68,7 +92,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/bandingkan': typeof BandingkanRoute
   '/copilot': typeof CopilotRoute
+  '/pelatihan': typeof PelatihanRoute
+  '/pengetahuan': typeof PengetahuanRoute
   '/promo': typeof PromoRoute
+  '/rekomendasi': typeof RekomendasiRoute
   '/produk/$productId': typeof ProdukProductIdRoute
   '/produk/': typeof ProdukIndexRoute
 }
@@ -78,7 +105,10 @@ export interface FileRouteTypes {
     | '/'
     | '/bandingkan'
     | '/copilot'
+    | '/pelatihan'
+    | '/pengetahuan'
     | '/promo'
+    | '/rekomendasi'
     | '/produk/$productId'
     | '/produk/'
   fileRoutesByTo: FileRoutesByTo
@@ -86,7 +116,10 @@ export interface FileRouteTypes {
     | '/'
     | '/bandingkan'
     | '/copilot'
+    | '/pelatihan'
+    | '/pengetahuan'
     | '/promo'
+    | '/rekomendasi'
     | '/produk/$productId'
     | '/produk'
   id:
@@ -94,7 +127,10 @@ export interface FileRouteTypes {
     | '/'
     | '/bandingkan'
     | '/copilot'
+    | '/pelatihan'
+    | '/pengetahuan'
     | '/promo'
+    | '/rekomendasi'
     | '/produk/$productId'
     | '/produk/'
   fileRoutesById: FileRoutesById
@@ -103,7 +139,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BandingkanRoute: typeof BandingkanRoute
   CopilotRoute: typeof CopilotRoute
+  PelatihanRoute: typeof PelatihanRoute
+  PengetahuanRoute: typeof PengetahuanRoute
   PromoRoute: typeof PromoRoute
+  RekomendasiRoute: typeof RekomendasiRoute
   ProdukProductIdRoute: typeof ProdukProductIdRoute
   ProdukIndexRoute: typeof ProdukIndexRoute
 }
@@ -131,11 +170,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CopilotRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pelatihan': {
+      id: '/pelatihan'
+      path: '/pelatihan'
+      fullPath: '/pelatihan'
+      preLoaderRoute: typeof PelatihanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengetahuan': {
+      id: '/pengetahuan'
+      path: '/pengetahuan'
+      fullPath: '/pengetahuan'
+      preLoaderRoute: typeof PengetahuanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/promo': {
       id: '/promo'
       path: '/promo'
       fullPath: '/promo'
       preLoaderRoute: typeof PromoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rekomendasi': {
+      id: '/rekomendasi'
+      path: '/rekomendasi'
+      fullPath: '/rekomendasi'
+      preLoaderRoute: typeof RekomendasiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produk/': {
@@ -159,7 +219,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BandingkanRoute: BandingkanRoute,
   CopilotRoute: CopilotRoute,
+  PelatihanRoute: PelatihanRoute,
+  PengetahuanRoute: PengetahuanRoute,
   PromoRoute: PromoRoute,
+  RekomendasiRoute: RekomendasiRoute,
   ProdukProductIdRoute: ProdukProductIdRoute,
   ProdukIndexRoute: ProdukIndexRoute,
 }
