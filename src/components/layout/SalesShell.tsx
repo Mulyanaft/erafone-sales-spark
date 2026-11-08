@@ -100,7 +100,7 @@ export function SalesShell({ children }: { children: ReactNode }) {
           <SheetHeader>
             <SheetTitle className="text-left">Menu lainnya</SheetTitle>
           </SheetHeader>
-          <div className="grid grid-cols-2 gap-2 px-4 pb-4">
+          <div className="grid grid-cols-2 gap-2 pt-2">
             {more.map((item) => (
               <Link
                 key={item.to}

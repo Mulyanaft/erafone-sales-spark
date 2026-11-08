@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BandingkanRouteImport } from './routes/bandingkan'
+import { Route as CopilotRouteImport } from './routes/copilot'
+import { Route as PelatihanRouteImport } from './routes/pelatihan'
+import { Route as PengetahuanRouteImport } from './routes/pengetahuan'
+import { Route as PromoRouteImport } from './routes/promo'
+import { Route as RekomendasiRouteImport } from './routes/rekomendasi'
+import { Route as ProdukIndexRouteImport } from './routes/produk.index'
+import { Route as ProdukProductIdRouteImport } from './routes/produk.$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BandingkanRoute = BandingkanRouteImport.update({
+  id: '/bandingkan',
+  path: '/bandingkan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CopilotRoute = CopilotRouteImport.update({
+  id: '/copilot',
+  path: '/copilot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PelatihanRoute = PelatihanRouteImport.update({
+  id: '/pelatihan',
+  path: '/pelatihan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengetahuanRoute = PengetahuanRouteImport.update({
+  id: '/pengetahuan',
+  path: '/pengetahuan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromoRoute = PromoRouteImport.update({
+  id: '/promo',
+  path: '/promo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RekomendasiRoute = RekomendasiRouteImport.update({
+  id: '/rekomendasi',
+  path: '/rekomendasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdukIndexRoute = ProdukIndexRouteImport.update({
+  id: '/produk/',
+  path: '/produk/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdukProductIdRoute = ProdukProductIdRouteImport.update({
+  id: '/produk/$productId',
+  path: '/produk/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bandingkan': typeof BandingkanRoute
+  '/copilot': typeof CopilotRoute
+  '/pelatihan': typeof PelatihanRoute
+  '/pengetahuan': typeof PengetahuanRoute
+  '/promo': typeof PromoRoute
+  '/rekomendasi': typeof RekomendasiRoute
+  '/produk/$productId': typeof ProdukProductIdRoute
+  '/produk/': typeof ProdukIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bandingkan': typeof BandingkanRoute
+  '/copilot': typeof CopilotRoute
+  '/pelatihan': typeof PelatihanRoute
+  '/pengetahuan': typeof PengetahuanRoute
+  '/promo': typeof PromoRoute
+  '/rekomendasi': typeof RekomendasiRoute
+  '/produk/$productId': typeof ProdukProductIdRoute
+  '/produk': typeof ProdukIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bandingkan': typeof BandingkanRoute
+  '/copilot': typeof CopilotRoute
+  '/pelatihan': typeof PelatihanRoute
+  '/pengetahuan': typeof PengetahuanRoute
+  '/promo': typeof PromoRoute
+  '/rekomendasi': typeof RekomendasiRoute
+  '/produk/$productId': typeof ProdukProductIdRoute
+  '/produk/': typeof ProdukIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/bandingkan'
+    | '/copilot'
+    | '/pelatihan'
+    | '/pengetahuan'
+    | '/promo'
+    | '/rekomendasi'
+    | '/produk/$productId'
+    | '/produk/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/bandingkan'
+    | '/copilot'
+    | '/pelatihan'
+    | '/pengetahuan'
+    | '/promo'
+    | '/rekomendasi'
+    | '/produk/$productId'
+    | '/produk'
+  id:
+    | '__root__'
+    | '/'
+    | '/bandingkan'
+    | '/copilot'
+    | '/pelatihan'
+    | '/pengetahuan'
+    | '/promo'
+    | '/rekomendasi'
+    | '/produk/$productId'
+    | '/produk/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BandingkanRoute: typeof BandingkanRoute
+  CopilotRoute: typeof CopilotRoute
+  PelatihanRoute: typeof PelatihanRoute
+  PengetahuanRoute: typeof PengetahuanRoute
+  PromoRoute: typeof PromoRoute
+  RekomendasiRoute: typeof RekomendasiRoute
+  ProdukProductIdRoute: typeof ProdukProductIdRoute
+  ProdukIndexRoute: typeof ProdukIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bandingkan': {
+      id: '/bandingkan'
+      path: '/bandingkan'
+      fullPath: '/bandingkan'
+      preLoaderRoute: typeof BandingkanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/copilot': {
+      id: '/copilot'
+      path: '/copilot'
+      fullPath: '/copilot'
+      preLoaderRoute: typeof CopilotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pelatihan': {
+      id: '/pelatihan'
+      path: '/pelatihan'
+      fullPath: '/pelatihan'
+      preLoaderRoute: typeof PelatihanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengetahuan': {
+      id: '/pengetahuan'
+      path: '/pengetahuan'
+      fullPath: '/pengetahuan'
+      preLoaderRoute: typeof PengetahuanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promo': {
+      id: '/promo'
+      path: '/promo'
+      fullPath: '/promo'
+      preLoaderRoute: typeof PromoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rekomendasi': {
+      id: '/rekomendasi'
+      path: '/rekomendasi'
+      fullPath: '/rekomendasi'
+      preLoaderRoute: typeof RekomendasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produk/': {
+      id: '/produk/'
+      path: '/produk'
+      fullPath: '/produk/'
+      preLoaderRoute: typeof ProdukIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produk/$productId': {
+      id: '/produk/$productId'
+      path: '/produk/$productId'
+      fullPath: '/produk/$productId'
+      preLoaderRoute: typeof ProdukProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BandingkanRoute: BandingkanRoute,
+  CopilotRoute: CopilotRoute,
+  PelatihanRoute: PelatihanRoute,
+  PengetahuanRoute: PengetahuanRoute,
+  PromoRoute: PromoRoute,
+  RekomendasiRoute: RekomendasiRoute,
+  ProdukProductIdRoute: ProdukProductIdRoute,
+  ProdukIndexRoute: ProdukIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
