@@ -10,18 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BandingkanRouteImport } from './routes/bandingkan'
 import { Route as CopilotRouteImport } from './routes/copilot'
 import { Route as PelatihanRouteImport } from './routes/pelatihan'
 import { Route as PengetahuanRouteImport } from './routes/pengetahuan'
 import { Route as PromoRouteImport } from './routes/promo'
 import { Route as RekomendasiRouteImport } from './routes/rekomendasi'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ProdukIndexRouteImport } from './routes/produk.index'
 import { Route as ProdukProductIdRouteImport } from './routes/produk.$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BandingkanRoute = BandingkanRouteImport.update({
@@ -54,6 +61,11 @@ const RekomendasiRoute = RekomendasiRouteImport.update({
   path: '/rekomendasi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ProdukIndexRoute = ProdukIndexRouteImport.update({
   id: '/produk/',
   path: '/produk/',
@@ -67,6 +79,7 @@ const ProdukProductIdRoute = ProdukProductIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/bandingkan': typeof BandingkanRoute
   '/copilot': typeof CopilotRoute
   '/pelatihan': typeof PelatihanRoute
@@ -74,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/promo': typeof PromoRoute
   '/rekomendasi': typeof RekomendasiRoute
   '/produk/$productId': typeof ProdukProductIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/produk/': typeof ProdukIndexRoute
 }
 export interface FileRoutesByTo {
@@ -85,11 +99,13 @@ export interface FileRoutesByTo {
   '/promo': typeof PromoRoute
   '/rekomendasi': typeof RekomendasiRoute
   '/produk/$productId': typeof ProdukProductIdRoute
+  '/admin': typeof AdminIndexRoute
   '/produk': typeof ProdukIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/bandingkan': typeof BandingkanRoute
   '/copilot': typeof CopilotRoute
   '/pelatihan': typeof PelatihanRoute
@@ -97,12 +113,14 @@ export interface FileRoutesById {
   '/promo': typeof PromoRoute
   '/rekomendasi': typeof RekomendasiRoute
   '/produk/$productId': typeof ProdukProductIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/produk/': typeof ProdukIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/bandingkan'
     | '/copilot'
     | '/pelatihan'
@@ -110,6 +128,7 @@ export interface FileRouteTypes {
     | '/promo'
     | '/rekomendasi'
     | '/produk/$productId'
+    | '/admin/'
     | '/produk/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,10 +140,12 @@ export interface FileRouteTypes {
     | '/promo'
     | '/rekomendasi'
     | '/produk/$productId'
+    | '/admin'
     | '/produk'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/bandingkan'
     | '/copilot'
     | '/pelatihan'
@@ -132,11 +153,13 @@ export interface FileRouteTypes {
     | '/promo'
     | '/rekomendasi'
     | '/produk/$productId'
+    | '/admin/'
     | '/produk/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   BandingkanRoute: typeof BandingkanRoute
   CopilotRoute: typeof CopilotRoute
   PelatihanRoute: typeof PelatihanRoute
@@ -154,6 +177,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bandingkan': {
@@ -198,6 +228,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RekomendasiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/produk/': {
       id: '/produk/'
       path: '/produk'
@@ -215,8 +252,19 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   BandingkanRoute: BandingkanRoute,
   CopilotRoute: CopilotRoute,
   PelatihanRoute: PelatihanRoute,
