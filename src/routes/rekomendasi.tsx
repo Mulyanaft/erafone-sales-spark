@@ -70,7 +70,7 @@ function RecommendPage() {
               <Label>Budget maksimal</Label>
               <span className="text-sm font-extrabold text-primary">{formatRupiah(budget)}</span>
             </div>
-            <Slider value={[budget]} min={500_000} max={15_000_000} step={250_000} onValueChange={([v]) => setBudget(v)} />
+            <Slider value={[budget]} min={500_000} max={15_000_000} step={250_000} onValueChange={([v]) => setBudget(v ?? budget)} />
           </div>
           <div className="space-y-2">
             <Label>Prioritas pelanggan</Label>

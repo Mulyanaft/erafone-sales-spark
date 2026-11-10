@@ -22,7 +22,7 @@ const SessionContext = createContext<SessionValue | null>(null);
 const STORAGE_KEY = "erafone-copilot-demo-role";
 
 function userForRole(role: Role): AppUser {
-  return sampleUsers.find((u) => u.role === role) ?? sampleUsers[0];
+  return sampleUsers.find((u) => u.role === role) ?? sampleUsers[0]!;
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {
