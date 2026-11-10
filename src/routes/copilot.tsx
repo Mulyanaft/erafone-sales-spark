@@ -12,9 +12,8 @@ import type { CopilotMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/copilot")({
-  validateSearch: (search: Record<string, unknown>): { q?: string } => ({
-    q: typeof search.q === "string" ? search.q : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { q?: string } =>
+    typeof search["q"] === "string" ? { q: search["q"] } : {},
   head: () => ({
     meta: [
       { title: "AI Sales Copilot — Erafone" },
@@ -75,7 +74,13 @@ function CopilotChat() {
       const reply = generateDemoReply(content, { products, promos, knowledge });
       setMessages((m) => [
         ...m,
-        { id: newId(), role: "assistant", content: reply.content, productIds: reply.productIds, createdAt: new Date().toISOString() },
+        {
+          id: newId(),
+          role: "assistant",
+          content: reply.content,
+          ...(reply.productIds ? { productIds: reply.productIds } : {}),
+          createdAt: new Date().toISOString(),
+        },
       ]);
       setThinking(false);
     }, 700);

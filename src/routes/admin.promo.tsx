@@ -128,8 +128,14 @@ function PromoForm({ promo, onSave }: { promo: Promo; onSave: (p: Promo) => void
     set("productIds", form.productIds.includes(id) ? form.productIds.filter((x) => x !== id) : [...form.productIds, id]);
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!form.title.trim()) return toast.error("Judul promo wajib diisi");
-    if (form.endDate < form.startDate) return toast.error("Tanggal berakhir harus setelah tanggal mulai");
+    if (!form.title.trim()) {
+      toast.error("Judul promo wajib diisi");
+      return;
+    }
+    if (form.endDate < form.startDate) {
+      toast.error("Tanggal berakhir harus setelah tanggal mulai");
+      return;
+    }
     onSave(form);
   };
   return (

@@ -112,7 +112,10 @@ function ArticleForm({ article, onSave }: { article: KnowledgeArticle; onSave: (
   const set = <K extends keyof KnowledgeArticle>(k: K, v: KnowledgeArticle[K]) => setForm((f) => ({ ...f, [k]: v }));
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!form.title.trim()) return toast.error("Judul wajib diisi");
+    if (!form.title.trim()) {
+      toast.error("Judul wajib diisi");
+      return;
+    }
     onSave({ ...form, updatedAt: new Date().toISOString() });
   };
   return (

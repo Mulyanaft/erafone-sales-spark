@@ -56,7 +56,10 @@ function UsersPage() {
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get("name") ?? "").trim();
     const email = String(fd.get("email") ?? "").trim();
-    if (!name || !email) return toast.error("Nama dan email wajib diisi");
+    if (!name || !email) {
+      toast.error("Nama dan email wajib diisi");
+      return;
+    }
     setItems((cur) => [
       ...cur,
       {

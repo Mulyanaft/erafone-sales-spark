@@ -15,9 +15,8 @@ import type { ProductWithStock } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/bandingkan")({
-  validateSearch: (search: Record<string, unknown>): { ids?: string } => ({
-    ids: typeof search.ids === "string" ? search.ids : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { ids?: string } =>
+    typeof search["ids"] === "string" ? { ids: search["ids"] } : {},
   head: () => ({
     meta: [
       { title: "Bandingkan Produk — Erafone AI Sales Copilot" },
@@ -145,7 +144,7 @@ function ComparePage() {
                   <tr key={k} className={cn(differs && "bg-secondary/40")}>
                     <td className="px-4 py-3 text-muted-foreground">{SPEC_LABELS[k]}</td>
                     {values.map((v, i) => (
-                      <td key={items[i].id} className="px-4 py-3 font-medium text-foreground">{v}</td>
+                      <td key={items[i]?.id ?? i} className="px-4 py-3 font-medium text-foreground">{v}</td>
                     ))}
                   </tr>
                 );

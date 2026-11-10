@@ -37,9 +37,9 @@ const PRIORITY_KEYWORDS: [RegExp, Priority][] = [
 
 function parseBudget(text: string): number | null {
   const m = text.match(/(\d+(?:[.,]\d+)?)\s*(juta|jt)/i);
-  if (m) return parseFloat(m[1].replace(",", ".")) * 1_000_000;
+  if (m?.[1]) return parseFloat(m[1].replace(",", ".")) * 1_000_000;
   const r = text.match(/(\d+)\s*(rb|ribu)/i);
-  if (r) return parseInt(r[1], 10) * 1_000;
+  if (r?.[1]) return parseInt(r[1], 10) * 1_000;
   return null;
 }
 
@@ -70,8 +70,8 @@ export function generateDemoReply(question: string, ctx: CopilotContext): Copilo
 
   if (/banding|vs|beda|lebih bagus/.test(q)) {
     const mentioned = ctx.products.filter((p) => q.includes(p.name.toLowerCase()));
-    if (mentioned.length >= 2) {
-      const [a, b] = mentioned;
+    const [a, b] = mentioned;
+    if (a && b) {
       return {
         content:
           `Perbandingan singkat ${a.name} vs ${b.name} (DATA CONTOH):\n\n` +

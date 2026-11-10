@@ -41,8 +41,9 @@ function splitCsvLine(line: string, sep: string): string[] {
 export function parseProductCsv(text: string): { rows: ImportRow[]; headerError?: string } {
   const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim() !== "");
   if (!lines.length) return { rows: [], headerError: "File kosong." };
-  const sep = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
-  const header = splitCsvLine(lines[0], sep).map((h) => h.toLowerCase());
+  const first = lines[0] ?? "";
+  const sep = first.includes(";") && !first.includes(",") ? ";" : ",";
+  const header = splitCsvLine(first, sep).map((h) => h.toLowerCase());
   const missing = PRODUCT_IMPORT_COLUMNS.filter((c) => !header.includes(c));
   if (missing.length) return { rows: [], headerError: `Kolom wajib tidak ditemukan: ${missing.join(", ")}` };
   const idx = (c: string) => header.indexOf(c);
