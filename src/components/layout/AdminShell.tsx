@@ -9,6 +9,7 @@ import { ROLE_LABELS } from "@/lib/auth/roles";
 import { useSession } from "@/lib/auth/session";
 import { adminNav } from "@/lib/navigation";
 import { RoleSwitcher } from "./RoleSwitcher";
+import { AuthGate } from "@/components/auth/AuthGate";
 
 const navLinkClass =
   "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground data-[status=active]:bg-secondary data-[status=active]:font-bold data-[status=active]:text-primary";
@@ -41,6 +42,14 @@ function AdminNavList({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function AdminShell({ children }: { children: ReactNode }) {
+  return (
+    <AuthGate>
+      <AdminFrame>{children}</AdminFrame>
+    </AuthGate>
+  );
+}
+
+function AdminFrame({ children }: { children: ReactNode }) {
   const { role, store } = useSession();
   const [open, setOpen] = useState(false);
 
