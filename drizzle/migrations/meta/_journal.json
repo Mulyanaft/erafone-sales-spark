@@ -8,6 +8,13 @@
       "when": 1794738646355,
       "tag": "0000_core_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794738691544,
+      "tag": "0001_bootstrap_roles",
+      "breakpoints": true
     }
   ]
 }
