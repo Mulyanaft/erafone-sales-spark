@@ -17,6 +17,7 @@ import { Route as PelatihanRouteImport } from './routes/pelatihan'
 import { Route as PengetahuanRouteImport } from './routes/pengetahuan'
 import { Route as PromoRouteImport } from './routes/promo'
 import { Route as RekomendasiRouteImport } from './routes/rekomendasi'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAktivitasRouteImport } from './routes/admin.aktivitas'
 import { Route as AdminImporRouteImport } from './routes/admin.impor'
@@ -65,6 +66,11 @@ const PromoRoute = PromoRouteImport.update({
 const RekomendasiRoute = RekomendasiRouteImport.update({
   id: '/rekomendasi',
   path: '/rekomendasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/pengetahuan': typeof PengetahuanRoute
   '/promo': typeof PromoRoute
   '/rekomendasi': typeof RekomendasiRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/aktivitas': typeof AdminAktivitasRoute
   '/admin/impor': typeof AdminImporRoute
   '/admin/pengetahuan': typeof AdminPengetahuanRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/pengetahuan': typeof PengetahuanRoute
   '/promo': typeof PromoRoute
   '/rekomendasi': typeof RekomendasiRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/aktivitas': typeof AdminAktivitasRoute
   '/admin/impor': typeof AdminImporRoute
   '/admin/pengetahuan': typeof AdminPengetahuanRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/pengetahuan': typeof PengetahuanRoute
   '/promo': typeof PromoRoute
   '/rekomendasi': typeof RekomendasiRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/aktivitas': typeof AdminAktivitasRoute
   '/admin/impor': typeof AdminImporRoute
   '/admin/pengetahuan': typeof AdminPengetahuanRoute
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/pengetahuan'
     | '/promo'
     | '/rekomendasi'
+    | '/reset-password'
     | '/admin/aktivitas'
     | '/admin/impor'
     | '/admin/pengetahuan'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/pengetahuan'
     | '/promo'
     | '/rekomendasi'
+    | '/reset-password'
     | '/admin/aktivitas'
     | '/admin/impor'
     | '/admin/pengetahuan'
@@ -218,6 +229,7 @@ export interface FileRouteTypes {
     | '/pengetahuan'
     | '/promo'
     | '/rekomendasi'
+    | '/reset-password'
     | '/admin/aktivitas'
     | '/admin/impor'
     | '/admin/pengetahuan'
@@ -238,6 +250,7 @@ export interface RootRouteChildren {
   PengetahuanRoute: typeof PengetahuanRoute
   PromoRoute: typeof PromoRoute
   RekomendasiRoute: typeof RekomendasiRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ProdukProductIdRoute: typeof ProdukProductIdRoute
   ProdukIndexRoute: typeof ProdukIndexRoute
 }
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       path: '/rekomendasi'
       fullPath: '/rekomendasi'
       preLoaderRoute: typeof RekomendasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -397,6 +417,7 @@ const rootRouteChildren: RootRouteChildren = {
   PengetahuanRoute: PengetahuanRoute,
   PromoRoute: PromoRoute,
   RekomendasiRoute: RekomendasiRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ProdukProductIdRoute: ProdukProductIdRoute,
   ProdukIndexRoute: ProdukIndexRoute,
 }

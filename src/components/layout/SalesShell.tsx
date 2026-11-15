@@ -6,11 +6,20 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { useSession } from "@/lib/auth/session";
 import { MOBILE_PRIMARY, salesNav } from "@/lib/navigation";
 import { RoleSwitcher } from "./RoleSwitcher";
+import { AuthGate } from "@/components/auth/AuthGate";
 
 const navLinkClass =
   "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground data-[status=active]:bg-secondary data-[status=active]:font-bold data-[status=active]:text-primary";
 
 export function SalesShell({ children }: { children: ReactNode }) {
+  return (
+    <AuthGate>
+      <SalesFrame>{children}</SalesFrame>
+    </AuthGate>
+  );
+}
+
+function SalesFrame({ children }: { children: ReactNode }) {
   const { store, can } = useSession();
   const [moreOpen, setMoreOpen] = useState(false);
   const primary = salesNav.filter((n) => (MOBILE_PRIMARY as readonly string[]).includes(n.to));
