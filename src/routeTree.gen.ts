@@ -27,6 +27,7 @@ import { Route as AdminProdukRouteImport } from './routes/admin.produk'
 import { Route as AdminPromoRouteImport } from './routes/admin.promo'
 import { Route as ProdukIndexRouteImport } from './routes/produk.index'
 import { Route as ProdukProductIdRouteImport } from './routes/produk.$productId'
+import { Route as AdminPengetahuanUploadRouteImport } from './routes/admin.pengetahuan_.upload'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -118,6 +119,11 @@ const ProdukProductIdRoute = ProdukProductIdRouteImport.update({
   path: '/produk/$productId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminPengetahuanUploadRoute = AdminPengetahuanUploadRouteImport.update({
+  id: '/pengetahuan_/upload',
+  path: '/pengetahuan/upload',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/produk/$productId': typeof ProdukProductIdRoute
   '/admin/': typeof AdminIndexRoute
   '/produk/': typeof ProdukIndexRoute
+  '/admin/pengetahuan/upload': typeof AdminPengetahuanUploadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/produk/$productId': typeof ProdukProductIdRoute
   '/admin': typeof AdminIndexRoute
   '/produk': typeof ProdukIndexRoute
+  '/admin/pengetahuan/upload': typeof AdminPengetahuanUploadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -178,6 +186,7 @@ export interface FileRoutesById {
   '/produk/$productId': typeof ProdukProductIdRoute
   '/admin/': typeof AdminIndexRoute
   '/produk/': typeof ProdukIndexRoute
+  '/admin/pengetahuan_/upload': typeof AdminPengetahuanUploadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -200,6 +209,7 @@ export interface FileRouteTypes {
     | '/produk/$productId'
     | '/admin/'
     | '/produk/'
+    | '/admin/pengetahuan/upload'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -219,6 +229,7 @@ export interface FileRouteTypes {
     | '/produk/$productId'
     | '/admin'
     | '/produk'
+    | '/admin/pengetahuan/upload'
   id:
     | '__root__'
     | '/'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/produk/$productId'
     | '/admin/'
     | '/produk/'
+    | '/admin/pengetahuan_/upload'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -383,6 +395,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProdukProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/pengetahuan_/upload': {
+      id: '/admin/pengetahuan_/upload'
+      path: '/pengetahuan/upload'
+      fullPath: '/admin/pengetahuan/upload'
+      preLoaderRoute: typeof AdminPengetahuanUploadRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
 
@@ -394,6 +413,7 @@ interface AdminRouteChildren {
   AdminProdukRoute: typeof AdminProdukRoute
   AdminPromoRoute: typeof AdminPromoRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminPengetahuanUploadRoute: typeof AdminPengetahuanUploadRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -404,6 +424,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminProdukRoute: AdminProdukRoute,
   AdminPromoRoute: AdminPromoRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AdminPengetahuanUploadRoute: AdminPengetahuanUploadRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
